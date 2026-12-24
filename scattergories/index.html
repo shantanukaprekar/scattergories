@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scattergories · Kids' Letter Game</title>
+  <meta name="description" content="A bright, browser-based Scattergories game for ages 7+. Roll a friendly letter dice, draw one of 16 mystery lists, and race the clock with six playful prompts." />
+  <meta name="theme-color" content="#F3EBDC" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B2A41'/%3E%3Crect x='10' y='10' width='44' height='44' rx='11' fill='%23FFC93D'/%3E%3Ctext x='32' y='46' font-family='Arial, sans-serif' font-size='36' font-weight='900' text-anchor='middle' fill='%231B2A41'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#gameBoard">Skip to the game</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-dice" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+      <circle cx="8.5" cy="8.5" r="1.15" fill="currentColor" stroke="none" />
+      <circle cx="15.5" cy="8.5" r="1.15" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none" />
+      <circle cx="8.5" cy="15.5" r="1.15" fill="currentColor" stroke="none" />
+      <circle cx="15.5" cy="15.5" r="1.15" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24">
+      <path d="M3 7h3.1c4.5 0 6.1 10 10.7 10H20" />
+      <path d="M3 17h3.1c1.5 0 2.5-.9 3.4-2.3" />
+      <path d="M13.4 9.2C14.3 7.9 15.3 7 16.8 7H20" />
+      <path d="m17.4 4.4 2.9 2.6-2.9 2.6" />
+      <path d="m17.4 14.4 2.9 2.6-2.9 2.6" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M7.6 5.1v13.8a.8.8 0 0 0 1.2.7l11.1-6.9a.8.8 0 0 0 0-1.4L8.8 4.4a.8.8 0 0 0-1.2.7Z" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <rect x="6.3" y="5" width="4.1" height="14" rx="1.3" fill="currentColor" stroke="none" />
+      <rect x="13.6" y="5" width="4.1" height="14" rx="1.3" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.8" />
+      <path d="M12 7.2V12l3.2 2.1" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.8 5.8 6.3.8-4.7 4.4 1.2 6.3L12 16.8l-5.6 3.1 1.2-6.3-4.7-4.4 6.3-.8L12 2.6Z" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H20v15.4H6.6A2.6 2.6 0 0 0 4 21V5.6Z" />
+      <path d="M4 18.4A2.6 2.6 0 0 1 6.6 15.8H20" />
+      <path d="M8.4 7.5h7.2" />
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.1a2.7 2.7 0 1 1 3.9 2.4c-.9.5-1.4 1-1.4 2" />
+      <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24">
+      <path d="M4 9.4h3l4.2-3.4a.7.7 0 0 1 1.1.6v10.8a.7.7 0 0 1-1.1.6L7 14.6H4a1 1 0 0 1-1-1v-3.2a1 1 0 0 1 1-1Z" fill="currentColor" stroke="none" />
+      <path d="M15.4 9a4.3 4.3 0 0 1 0 6" />
+      <path d="M18 6.6a7.4 7.4 0 0 1 0 10.8" />
+    </symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24">
+      <path d="M4 9.4h3l4.2-3.4a.7.7 0 0 1 1.1.6v10.8a.7.7 0 0 1-1.1.6L7 14.6H4a1 1 0 0 1-1-1v-3.2a1 1 0 0 1 1-1Z" fill="currentColor" stroke="none" />
+      <path d="m16 9.4 4.8 5.2" />
+      <path d="m20.8 9.4-4.8 5.2" />
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h15" />
+      <path d="m13 6 6 6-6 6" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.6 4.4 4.4L19 6.8" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 11.5A8 8 0 0 0 6 6.2L4 8.2" />
+      <path d="M4 4.5v3.7h3.7" />
+      <path d="M4 12.5a8 8 0 0 0 14 5.3l2-2" />
+      <path d="M20 19.5v-3.7h-3.7" />
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M5.5 12h13" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Scattergories home">
+        <span class="brand-mark" aria-hidden="true"><span>S</span><span>C</span><span>A</span><span>T</span></span>
+        <span class="brand-text">
+          <span class="brand-name">Scattergories</span>
+          <span class="brand-sub">Kids' letter game</span>
+        </span>
+      </a>
+      <nav class="header-actions" aria-label="Game menu">
+        <button class="header-btn" id="libraryBtn" type="button" aria-label="Browse lists — 16 total" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>
+          <span class="header-btn-label">Browse lists</span>
+          <span class="count-badge" aria-hidden="true">16</span>
+        </button>
+        <button class="header-btn" id="howBtn" type="button" aria-label="How to play" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-help" /></svg>
+          <span class="header-btn-label">How to play</span>
+        </button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Turn sound off" aria-pressed="true" title="Turn sound off">
+          <svg class="icon icon-sound-on" aria-hidden="true"><use href="#i-sound-on" /></svg>
+          <svg class="icon icon-sound-off" aria-hidden="true"><use href="#i-sound-off" /></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="pageTitle">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Ages 7+ · 16 lists · 17 friendly letters</p>
+        <h1 id="pageTitle">Roll. Pick. <span class="highlight">Think fast!</span></h1>
+        <p class="intro-sub">One letter, one mystery list, six answers. Beat the timer with words that start with your letter.</p>
+      </div>
+      <div class="stats-card" aria-label="Your progress">
+        <div class="stat">
+          <span class="stat-icon stat-icon--star" aria-hidden="true"><svg class="icon"><use href="#i-star" /></svg></span>
+          <span class="stat-copy"><strong id="statStars">0</strong><span>stars</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon stat-icon--teal" aria-hidden="true"><svg class="icon"><use href="#i-refresh" /></svg></span>
+          <span class="stat-copy"><strong id="statRounds">0</strong><span>rounds</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon stat-icon--coral" aria-hidden="true"><svg class="icon"><use href="#i-star" /></svg></span>
+          <span class="stat-copy"><strong id="statBest">—</strong><span>best round</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-board" id="gameBoard" aria-label="Game table" tabindex="-1">
+      <div class="station station--die" id="dieStation">
+        <div class="station-head">
+          <span class="step-pill" aria-hidden="true">1</span>
+          <h2 id="dieHeading">Roll the letter</h2>
+        </div>
+        <div class="die-stage" id="dieStage">
+          <svg class="die-spark die-spark--one" aria-hidden="true"><use href="#i-star" /></svg>
+          <div class="die-scene" aria-hidden="true">
+            <div class="die" id="die">
+              <div class="die-face die-face--front">?</div>
+              <div class="die-face die-face--right">?</div>
+              <div class="die-face die-face--back">?</div>
+              <div class="die-face die-face--left">?</div>
+              <div class="die-face die-face--top">?</div>
+              <div class="die-face die-face--bottom">?</div>
+            </div>
+          </div>
+          <span class="die-shadow" aria-hidden="true"></span>
+          <svg class="die-spark die-spark--two" aria-hidden="true"><use href="#i-star" /></svg>
+        </div>
+        <p class="station-status" id="letterStatus">Press the button to roll your letter.</p>
+        <button class="btn btn-coral" id="rollBtn" type="button" aria-describedby="letterStatus">
+          <svg class="icon" aria-hidden="true"><use href="#i-dice" /></svg>
+          <span id="rollBtnLabel">Roll the dice</span>
+        </button>
+      </div>
+
+      <div class="station station--list">
+        <div class="station-head">
+          <span class="step-pill" aria-hidden="true">2</span>
+          <h2 id="listHeading">Pick a mystery list</h2>
+          <span class="deck-tag" id="deckTag">Fresh picks</span>
+        </div>
+        <div class="list-stage" id="listStage"></div>
+        <button class="btn btn-outline" id="pickBtn" type="button" aria-describedby="listStage">
+          <svg class="icon" aria-hidden="true"><use href="#i-shuffle" /></svg>
+          <span id="pickBtnLabel">Pick a random list</span>
+        </button>
+      </div>
+
+      <div class="board-action">
+        <div class="board-action-copy">
+          <span class="action-kicker" id="actionKicker">Step 3</span>
+          <p id="actionHint">Roll the dice and pick a list to unlock your round.</p>
+        </div>
+        <button class="btn btn-primary" id="startBtn" type="button" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>
+          <span>Start round</span>
+        </button>
+        <button class="btn btn-jump" id="jumpBtn" type="button" hidden>
+          <span id="jumpBtnLabel">Go to answers</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="answer-sheet" id="answerSheet" aria-labelledby="sheetTitle" hidden>
+      <header class="sheet-head">
+        <div class="sheet-title-group">
+          <p class="sheet-eyebrow" id="sheetEyebrow">Your answer sheet</p>
+          <div class="sheet-title-row">
+            <span class="sheet-icon" id="sheetIcon" aria-hidden="true">?</span>
+            <div>
+              <h2 id="sheetTitle">Answer sheet</h2>
+              <p class="sheet-meta" id="sheetMeta"></p>
+            </div>
+          </div>
+        </div>
+        <div class="timer-cluster" id="timerCluster">
+          <div class="timer-box" id="timerBox" role="timer" aria-label="Time remaining">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>
+            <span id="timerText">03:00</span>
+          </div>
+          <button class="btn btn-soft btn-small" id="pauseBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-pause" /></svg>
+            <span id="pauseBtnLabel">Pause</span>
+          </button>
+          <button class="btn btn-ink btn-small" id="finishBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+            <span>I'm done</span>
+          </button>
+        </div>
+      </header>
+      <div class="timer-track" id="timerTrack" role="presentation"><div class="timer-fill" id="timerFill"></div></div>
+      <p class="timer-note" id="timerNote">Three minutes on the clock. One star for every answer that starts with your letter.</p>
+      <div class="review-summary" id="reviewSummary" hidden></div>
+      <ol class="answer-list" id="answerList"></ol>
+      <footer class="sheet-foot" id="sheetFoot" hidden>
+        <p class="sheet-foot-note">Ready for a fresh letter and a new list?</p>
+        <button class="btn btn-primary" id="againBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg>
+          <span>Play another round</span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Scattergories · Kids' Edition</strong> — made for big imaginations and 7-year-old word wizards.</p>
+    <p class="footer-small">16 lists · 96 prompts · 17 friendly letters · plays right in your browser</p>
+  </footer>
+
+  <dialog class="modal" id="howDialog" aria-labelledby="howTitle">
+    <div class="modal-card">
+      <header class="modal-head">
+        <div>
+          <p class="modal-eyebrow">Quick guide</p>
+          <h2 id="howTitle">How to play</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-dialog aria-label="Close how to play">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <ol class="how-steps">
+          <li>
+            <span class="how-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Roll the letter dice</h3>
+              <p>Tap <strong>Roll the dice</strong> and watch it tumble. Every round starts with a fresh letter from our kid-friendly set of 17 — no tricky Q, X or Z.</p>
+            </div>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Pick a surprise list</h3>
+              <p>Draw one of 16 mystery lists. Each one has six playful prompts written with 7-year-olds in mind. Lists never repeat until you've seen them all.</p>
+            </div>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Beat the clock</h3>
+              <p>Press <strong>Start round</strong>, then type six answers that begin with your letter. You have three minutes. You earn one star for every answer that matches.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="tip-strip">
+          <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>
+          <p><strong>Stuck on a letter?</strong> Say its sound out loud, then look around the room for ideas. Foreign words or loan words starting with your letter count too!</p>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn-primary" type="button" data-close-dialog>
+          <span>Let's play</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--wide" id="libraryDialog" aria-labelledby="libraryTitle">
+    <div class="modal-card">
+      <header class="modal-head">
+        <div>
+          <p class="modal-eyebrow">The whole deck</p>
+          <h2 id="libraryTitle">All 16 lists</h2>
+          <p class="modal-sub">Six playful prompts on every list, written with 7-year-olds in mind.</p>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-dialog aria-label="Close list library">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </header>
+      <div class="modal-body modal-body--library">
+        <div class="library-grid" id="libraryGrid"></div>
+      </div>
+      <footer class="modal-foot modal-foot--split">
+        <p class="modal-foot-note" id="libraryProgress">Lists are always drawn at random during play.</p>
+        <button class="btn btn-ink btn-small" type="button" data-close-dialog>Got it</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="lists.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
