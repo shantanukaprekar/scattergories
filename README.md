@@ -4,7 +4,7 @@ A bright, kid-friendly Scattergories-style game for ages 7+. Roll the letter die
 2, 3, or 5 minute timer, and fill in 10 prompts from one of 16 randomly picked lists.
 No build tools, no dependencies, no accounts — just open and play.
 
-**Play online:** <https://shantanukaprekar.github.io/scatter/>
+**Play online:** <https://shantanukaprekar.github.io/scattergories/>
 
 ## Play
 
